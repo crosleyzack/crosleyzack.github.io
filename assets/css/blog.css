@@ -1,0 +1,42 @@
+/* Astral has no styles for these elements. */
+
+.blog-back {
+	margin-bottom: 1em;
+}
+
+.blog-date {
+	color: #888;
+	font-size: 0.9em;
+}
+
+.blog-list {
+	list-style: none;
+	padding-left: 0;
+}
+
+	.blog-list li {
+		display: flex;
+		justify-content: space-between;
+		gap: 1em;
+		padding-left: 0;
+	}
+
+code {
+	font-family: monospace;
+	background: #f4f4f4;
+	border-radius: 4px;
+	padding: 0.1em 0.3em;
+}
+
+pre {
+	background: #f4f4f4;
+	border-radius: 4px;
+	padding: 1em;
+	margin-bottom: 2em;
+	overflow-x: auto;
+}
+
+	pre code {
+		background: none;
+		padding: 0;
+	}

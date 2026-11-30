@@ -1,0 +1,10 @@
+title: Zackary Crosley
+description: Software Engineer, Programming Language Nerd, Security and Privacy Obsessive
+url: https://crosleyzack.com
+permalink: /blog/:title/
+
+plugins:
+  - jekyll-feed
+
+feed:
+  path: blog/feed.xml
