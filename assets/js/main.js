@@ -70,7 +70,11 @@
 					||	$panel.length == 0) {
 
 						$panel = $panels.first();
-						$link = $nav_links.first();
+						$link = $nav_links.filter('.active');
+
+						// Pages outside index.html mark their own link active.
+							if ($link.length == 0)
+								$link = $nav_links.first();
 
 					}
 

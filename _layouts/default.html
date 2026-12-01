@@ -16,12 +16,27 @@
 	<noscript>
 		<link rel="stylesheet" href="{{ '/assets/css/noscript.css' | relative_url }}" />
 	</noscript>
-	{% feed_meta %}
+	{% unless page.url == '/' %}{% feed_meta %}{% endunless %}
 </head>
 
 <body class="is-preload">
 
 	<div id="wrapper">
+
+		{% if page.nav %}
+		{% comment %}On the home page, hash links switch panels without a reload.{% endcomment %}
+		{% if page.url == '/' %}{% assign home = '' %}{% else %}{% assign home = '/' | relative_url %}{% endif %}
+		<nav id="nav">
+			<a href="{{ home | default: '#' }}" class="icon solid fa-home"><span>Home</span></a>
+			<a href="{{ home }}#about" class="icon solid fa-user"><span>About</span></a>
+			<a href="{{ home }}#work" class="icon solid fa-briefcase"><span>Work</span></a>
+			<a href="{{ home }}#interests" class="icon solid fa-heartbeat"><span>Interests</span></a>
+			{% comment %}Hidden on the home page until the blog has a post.{% endcomment %}
+			{% unless page.url == '/' %}
+			<a href="{{ '/blog/' | relative_url }}" class="icon solid fa-pen active"><span>Blog</span></a>
+			{% endunless %}
+		</nav>
+		{% endif %}
 
 		<div id="main">
 			{{ content }}
@@ -32,7 +47,9 @@
 				<li><a href="https://github.com/crosleyzack" class="icon brands fa-github"></a></li>
 				<li><a href="https://www.linkedin.com/in/crosleyzack/" class="icon brands fa-linkedin"></a></li>
 				<li><a href="mailto:mail@crosleyzack.com" class="icon solid fa-envelope"></a></li>
+				{% unless page.url == '/' %}
 				<li><a href="{{ '/blog/feed.xml' | relative_url }}" class="icon solid fa-rss"></a></li>
+				{% endunless %}
 			</ul>
 		</div>
 

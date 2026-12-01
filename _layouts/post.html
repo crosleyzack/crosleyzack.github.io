@@ -3,7 +3,7 @@ layout: default
 ---
 <article id="post" class="panel">
 	<header>
-		<p class="blog-back"><a href="{{ '/blog/' | relative_url }}">&larr; Blog</a></p>
+		<p class="blog-back"><a href="{{ '/blog/' | relative_url }}" class="icon solid fa-arrow-left">&nbsp;&nbsp;Blog</a></p>
 		<h2>{{ page.title }}</h2>
 		<p class="blog-date"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></p>
 	</header>
